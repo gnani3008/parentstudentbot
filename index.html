@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Comprehensive College Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Authentication Screen -->
+    <div class="auth-wrapper" id="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="icon">🏛️</div>
+                <h1 id="auth-title">Parent Portal</h1>
+                <p id="auth-subtitle">Secure Academic Monitoring System</p>
+            </div>
+
+            <div class="auth-forms">
+                <div class="form-group">
+                    <label for="username-input">Username</label>
+                    <input type="text" id="username-input" placeholder="Enter username" autocomplete="off">
+                </div>
+
+                <div id="register-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="name-input">Parent's Full Name</label>
+                        <input type="text" id="name-input" placeholder="e.g. Jane Doe" autocomplete="off">
+                    </div>
+                    <div class="form-group" id="regno-group">
+                        <label for="regno-input">Student Registration No.</label>
+                        <input type="text" id="regno-input" placeholder="e.g. 100005" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password-input">Password</label>
+                    <input type="password" id="password-input" placeholder="Enter password" autocomplete="off">
+                </div>
+
+                <div id="reset-fields" style="display: none;">
+                    <div class="form-group" id="reset-regno-group">
+                        <label for="reset-regno-input">Linked Registration No.</label>
+                        <input type="text" id="reset-regno-input" placeholder="e.g. 231FA04023" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password-input">New Password</label>
+                        <input type="password" id="new-password-input" placeholder="Enter new password" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="error-message" id="auth-error"></div>
+                
+                <button class="btn-primary" id="btn-submit">Secure Login</button>
+                
+                <div class="auth-toggle">
+                    <span id="toggle-text">Don't have an account? </span>
+                    <button class="btn-toggle" id="btn-toggle-mode">Register now</button>
+                </div>
+                <div class="auth-toggle" style="margin-top: 10px;">
+                    <button class="btn-toggle" id="btn-forgot-password" style="font-size: 13px;">Forgot Password?</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen: Tabbed Navigation Interface -->
+    <div class="dashboard-wrapper" id="dashboard-screen" style="display: none;">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="icon">🏛️</span>
+                <h2>EduPortal</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="overview">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Overview
+                </button>
+                <button class="nav-btn" data-tab="academics">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    Academics
+                </button>
+                <button class="nav-btn" data-tab="finance">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    Finance
+                </button>
+                <button class="nav-btn" data-tab="activities">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    Activities
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile-mini">
+                    <strong id="dash-parent-name" class="parent-name">Parent</strong>
+                    <span id="dash-student-name-sidebar" class="student-name">Student</span>
+                </div>
+                <button class="btn-logout" id="btn-logout">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <header class="content-header">
+                <h1 id="tab-title">Overview Dashboard</h1>
+                <div class="student-quick-info" id="student-quick-info">
+                    <!-- Added dynamically -->
+                </div>
+            </header>
+
+            <div class="tab-content" id="tab-content-container">
+                
+                <!-- TAB 1: OVERVIEW -->
+                <div class="tab-pane active" id="tab-overview">
+                    <div class="dashboard-grid">
+                        <!-- Profile Card -->
+                        <div class="card profile-card">
+                            <h3>Personal Information</h3>
+                            <div class="profile-details">
+                                <div class="detail-row"><span>Reg No:</span><strong id="dash-regno">--</strong></div>
+                                <div class="detail-row"><span>Course:</span><strong id="dash-course">--</strong></div>
+                                <div class="detail-row"><span>DOB:</span><strong id="dash-dob">--</strong></div>
+                                <div class="detail-row"><span>Contact:</span><strong id="dash-contact">--</strong></div>
+                                <div class="detail-row"><span>Email:</span><strong id="dash-email">--</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Highlights Card -->
+                        <div class="card highlights-card">
+                            <h3>Academic Highlights</h3>
+                            <div class="highlight-flex">
+                                <div class="metric-box">
+                                    <span class="metric-val" id="over-cgpa">--</span>
+                                    <span class="metric-lbl">Overall CGPA</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-val" id="over-att">--%</span>
+                                    <span class="metric-lbl">Attendance</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-val" id="over-backlogs">0</span>
+                                    <span class="metric-lbl">Active Backlogs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ACADEMICS -->
+                <div class="tab-pane" id="tab-academics">
+                    <div class="academics-container">
+                        <div class="semester-selector">
+                            <label for="sem-select">Select Semester: </label>
+                            <select id="sem-select" class="stylish-select">
+                                <!-- Options added dynamically -->
+                            </select>
+                            <div class="sem-sgpa-badge">SGPA: <span id="current-sgpa">--</span></div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table" id="academics-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course Name</th>
+                                        <th>Credits</th>
+                                        <th>Marks</th>
+                                        <th>Grade</th>
+                                        <th>Attendance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="academics-tbody">
+                                    <!-- Rows added dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: FINANCE -->
+                <div class="tab-pane" id="tab-finance">
+                    <div class="finance-container">
+                        <div class="finance-header">
+                            <h3>4-Year Fee History</h3>
+                            <div class="total-pending-badge" id="fin-grand-pending">Pending: ₹0</div>
+                        </div>
+                        
+                        <div class="timeline" id="finance-timeline">
+                            <!-- Timeline items added dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: ACTIVITIES -->
+                <div class="tab-pane" id="tab-activities">
+                    <div class="dashboard-grid">
+                        <div class="card activities-card">
+                            <h3>Club Memberships</h3>
+                            <ul class="tag-list" id="activity-clubs">
+                                <!-- Tags added dynamically -->
+                            </ul>
+                        </div>
+                        
+                        <div class="card achievements-card">
+                            <h3>Special Achievements</h3>
+                            <ul class="achievement-list" id="activity-achievements">
+                                <!-- List added dynamically -->
+                            </ul>
+                        </div>
+
+                        <div class="card events-card">
+                            <h3>Event Participation</h3>
+                            <div class="metric-box centered">
+                                <span class="metric-val huge" id="activity-events">0</span>
+                                <span class="metric-lbl">Total Events Attended</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Floating Chatbot FAB -->
+        <button class="chatbot-fab" id="chatbot-fab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+
+        <!-- Floating Chatbot Window -->
+        <div class="chat-window shadow-xl" id="chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <h2>Academic Assistant</h2>
+                    <p>Online</p>
+                </div>
+                <button class="btn-close-chat" id="btn-close-chat">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will be injected here -->
+            </div>
+            
+            <div class="typing-indicator" id="typing-indicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+
+            <div class="quick-replies" id="quick-replies">
+                <button class="btn-quick-reply" data-text="What is my SGPA?">SGPA</button>
+                <button class="btn-quick-reply" data-text="What are my pending fees?">Fees</button>
+                <button class="btn-quick-reply" data-text="What clubs am I in?">Clubs</button>
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off">
+                <button class="btn-send" id="btn-send" aria-label="Send Message">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
